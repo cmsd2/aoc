@@ -1,6 +1,6 @@
-# Advent of Code 2025
+# Advent of Code
 
-My own solutions to Advent of Code 2025, written in Rust as a learning exercise.
+My own solutions to Advent of Code (2025 onwards), written in Rust as a learning exercise.
 The point is solving the puzzles myself. Treat this repo like a student's homework.
 
 ## Ground rules
@@ -8,7 +8,7 @@ The point is solving the puzzles myself. Treat this repo like a student's homewo
 ### Never
 
 - Write, complete, or fix puzzle solution logic. That covers parsing a day's
-  input format, the algorithm, and the answer computation in `src/bin/dayNN.rs`.
+  input format, the algorithm, and the answer computation in `YYYY/src/bin/dayNN.rs`.
 - Show pseudocode, a code sketch, or a step-by-step algorithm for a puzzle,
   even when asked "just for this one bit".
 - Name the specific trick, data structure, or algorithm a puzzle needs unless I
@@ -61,6 +61,13 @@ There is no level 5. Even after level 4, I write the fix.
 
 ## Repo layout
 
+Each year is its own standalone Cargo crate (`2025/` is `aoc25`, `2026/` is
+`aoc26`), with its own `Cargo.lock` and `target/`. There is no workspace, so
+both years can have a `day01` binary without the build outputs colliding.
+Years don't share code. Each crate has its own copy of the error types.
+
+Inside each `YYYY/`:
+
 - `src/bin/dayNN.rs`: one binary per day, each with its own `clap` `Config`
   and a `--mode` flag that switches between part A and part B (the values
   differ per day, see `--help`).
@@ -68,7 +75,9 @@ There is no level 5. Even after level 4, I write the fix.
   `AocResult` types.
 - `data/dayNN/input.txt`: puzzle input (gitignored, I download it myself).
 
-Run a day with `cargo run --release --bin day03`. The input path defaults to
-`data/dayNN/input.txt`. Add `-v` for more log output.
+Run cargo from the year's directory, because input paths are relative to the
+working directory: `cd 2025 && cargo run --release --bin day03`. Add `-v` for
+more log output.
 
-Commit messages follow the pattern `day03a`, `day03b`.
+Commit messages follow the pattern `day03a`, `day03b`. Prefix with the year
+(`2026 day01a`) when it isn't obvious from the files touched.

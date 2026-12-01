@@ -1,7 +1,2 @@
-
-
-# Added by cargo
-
-/target
-
+target/
 data/
