@@ -7,6 +7,7 @@ YYYY/
   data/        puzzle inputs (gitignored)
   rust/        cargo crate, data -> ../data
   fortran/     fpm project, data -> ../data
+  lisp/        ASDF system, data -> ../data
 ```
 
 ## Inputs
@@ -36,6 +37,20 @@ fpm run day1
 
 If linking fails with `library 'System' not found`, set
 `export SDKROOT=$(xcrun --show-sdk-path)` (already in `~/.zshenv`).
+
+## Common Lisp
+
+`2026/lisp` is an ASDF system (`aoc26`) laid out as in chapter 16 of
+`~/Development/lisp-by-puzzles`. `aoc.lisp` starts with only `(input-path day)`.
+Add helpers to it as I need them. Quicklisp finds it through the symlink
+`~/quicklisp/local-projects/aoc26`.
+
+```lisp
+;; new day: cp template.lisp day01.lisp, fix NN, add (:file "day01") to aoc26.asd
+(ql:quickload "aoc26")
+(in-package :aoc26.day01)
+(part1 (parse (uiop:read-file-lines (input-path 1))))
+```
 
 ## New year or language
 

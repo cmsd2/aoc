@@ -30,9 +30,11 @@ something allowed instead (a hint, a doc link, a general explanation).
   usual `clap` config, `log` setup and file reading, shared helpers in
   `src/lib.rs`, the benchmark harness, test module skeletons.
 - Explaining Rust: borrow checker errors, lifetimes, traits, iterators, `nom`
-  combinators, `anyhow`/`thiserror` patterns. Use small examples unrelated to
-  the current puzzle.
+  combinators, `anyhow`/`thiserror` patterns. The same goes for Fortran and
+  Common Lisp (macros, the condition system, `loop`, ASDF). Use small examples
+  unrelated to the current puzzle.
 - Pointing me to educational material: the Rust Book, std docs, `nom` docs,
+  the Common Lisp HyperSpec, Practical Common Lisp, `lisp-by-puzzles`,
   Wikipedia or textbook chapters on general CS topics. Locate the material and
   link it. Don't summarise it into the answer.
 - Explaining a general algorithm or data structure (Dijkstra, union-find,
@@ -72,6 +74,7 @@ own build tool. Nothing builds across languages or years.
 2026/
   data/
   rust/      cargo crate aoc26
+  lisp/      ASDF system aoc26 (SBCL + Quicklisp)
 ```
 
 Solutions read inputs from `data/dayNN/input.txt` relative to the working
@@ -93,6 +96,18 @@ resolves. A new language folder needs the same symlink: `ln -s ../data data`.
 - `cd 2025/fortran && fpm run day1`.
 - On macOS, gfortran fails to link (`ld: library 'System' not found`) unless
   `SDKROOT` points at the SDK: `export SDKROOT=$(xcrun --show-sdk-path)`.
+
+### Common Lisp
+
+- Setup follows chapter 16 of `~/Development/lisp-by-puzzles`, the book I'm
+  learning Lisp from. When explaining Lisp, point me to the relevant chapter
+  there first.
+- `aoc.lisp` is my own toolkit, which I grow as I go. It started with just
+  `input-path`. Don't fill it in from the book's `code/aoc.lisp`. I write
+  each helper myself. `template.lisp` is the starting point for each
+  `dayNN.lisp`, and each day needs a line in `aoc26.asd`.
+- Loaded with `(ql:quickload "aoc26")` via the symlink
+  `~/quicklisp/local-projects/aoc26`. I work at the REPL (VS Code + Alive).
 
 ## Commits
 
