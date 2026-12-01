@@ -3,5 +3,5 @@ data/
 build/
 *.mod
 *.fasl
-.vscode/alive/
+**/.vscode/alive/
 .DS_Store
