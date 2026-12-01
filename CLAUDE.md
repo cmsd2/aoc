@@ -61,23 +61,42 @@ There is no level 5. Even after level 4, I write the fix.
 
 ## Repo layout
 
-Each year is its own standalone Cargo crate (`2025/` is `aoc25`, `2026/` is
-`aoc26`), with its own `Cargo.lock` and `target/`. There is no workspace, so
-both years can have a `day01` binary without the build outputs colliding.
-Years don't share code. Each crate has its own copy of the error types.
+Year first, then language. Each `YYYY/LANG/` is a standalone project with its
+own build tool. Nothing builds across languages or years.
 
-Inside each `YYYY/`:
+```
+2025/
+  data/      puzzle inputs, gitignored, shared by every language
+  rust/      cargo crate aoc25 (data -> ../data symlink)
+  fortran/   fpm project aof25 (data -> ../data symlink)
+2026/
+  data/
+  rust/      cargo crate aoc26
+```
+
+Solutions read inputs from `data/dayNN/input.txt` relative to the working
+directory. Run each language from its own folder so the `data` symlink
+resolves. A new language folder needs the same symlink: `ln -s ../data data`.
+
+### Rust
 
 - `src/bin/dayNN.rs`: one binary per day, each with its own `clap` `Config`
   and a `--mode` flag that switches between part A and part B (the values
   differ per day, see `--help`).
-- `src/lib.rs`, `src/error.rs`, `src/result.rs`: shared `AocError` and
-  `AocResult` types.
-- `data/dayNN/input.txt`: puzzle input (gitignored, I download it myself).
+- `src/lib.rs`, `src/error.rs`, `src/result.rs`: `AocError` and `AocResult`.
+  Each year's crate has its own copy.
+- `cd 2025/rust && cargo run --release --bin day03`. Add `-v` for more logging.
 
-Run cargo from the year's directory, because input paths are relative to the
-working directory: `cd 2025 && cargo run --release --bin day03`. Add `-v` for
-more log output.
+### Fortran
+
+- fpm project: `app/dayN.f90` per day, shared modules in `src/`.
+- `cd 2025/fortran && fpm run day1`.
+- On macOS, gfortran fails to link (`ld: library 'System' not found`) unless
+  `SDKROOT` points at the SDK: `export SDKROOT=$(xcrun --show-sdk-path)`.
+
+## Commits
 
 Commit messages follow the pattern `day03a`, `day03b`. Prefix with the year
-(`2026 day01a`) when it isn't obvious from the files touched.
+and language (`2026 rust day01a`) when the files touched don't make it obvious.
+`2025/fortran` came from the `aof25` repo via `git subtree add`, so its
+history lives in this repo now.
