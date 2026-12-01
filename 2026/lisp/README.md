@@ -7,7 +7,7 @@ Appendix A lists the REPL tools.
 ## Setup (once per machine)
 
 ```sh
-ln -s ~/Development/aoc/2026/lisp ~/quicklisp/local-projects/aoc26
+ln -sfn ~/Development/aoc/2026/lisp ~/quicklisp/local-projects/aoc26
 ```
 
 `~/.sbclrc` loads Quicklisp at startup.

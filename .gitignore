@@ -2,3 +2,6 @@ target/
 data/
 build/
 *.mod
+*.fasl
+.vscode/alive/
+.DS_Store
