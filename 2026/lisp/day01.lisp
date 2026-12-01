@@ -26,16 +26,20 @@
                               (car inputs) 
                               (acons (car inputs) (count-car-sorted inputs 0) counts)))))
 
-(defun part1 (input)
+(defun sorted-counts (input direction)
   (let* ((sorted-input (sort input #'<))
          (counts (count-list-sorted sorted-input nil nil))
-         (sorted-counts (sort counts #'> :key #'cdr))
+         (sorted-counts (sort counts (if (eql direction :asc) #'< #'>) :key #'cdr))
          (numbers (mapcar #'car sorted-counts)))
+    numbers))
+
+(defun part1 (input)
+  (let* ((numbers (sorted-counts input :desc)))
     (* (car numbers) (cadr numbers) (caddr numbers))))
 
 (defun part2 (input)
-  (declare (ignore input))
-  nil)
+  (let* ((numbers (sorted-counts input :asc)))
+    (* (car numbers) (cadr numbers) (caddr numbers))))
 
 ;; At the REPL:
 ;; (part1 (parse (uiop:split-string *sample* :separator '(#\Newline #\Return #\Space #\Tab))))
@@ -49,3 +53,7 @@
 (part1 (parse (uiop:read-file-lines *test-input*)))
 
 (part1 (parse (uiop:read-file-lines *input*)))
+
+(part2 (parse (uiop:read-file-lines *test-input*)))
+
+(part2 (parse (uiop:read-file-lines *input*)))
