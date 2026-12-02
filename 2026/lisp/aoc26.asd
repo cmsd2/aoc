@@ -2,4 +2,5 @@
 (asdf:defsystem "aoc26"
   :serial t
   :components ((:file "aoc")
-               (:file "day01")))
+               (:file "day01")
+               (:file "day02")))
