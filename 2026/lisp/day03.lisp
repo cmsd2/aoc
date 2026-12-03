@@ -197,18 +197,57 @@
                     when (> x2 x1)
                     count (treesquarep grid (cons x1 y) (cons x2 y))))))))
 
-(defun count-rotated-squares (grid)
-  "Count the number of squares with the top-left corner at the given coordinate"
-  (apply #'+ (loop for r in grid
+; (defun count-rotated-squares (grid)
+;   "Count the number of squares with the top-left corner at the given coordinate"
+;   (apply #'+ (loop for r in grid
+;         for y from 0
+;         collect (apply #'+ (loop for c1 across (car grid)
+;               for x1 from 0
+;               collect (apply #'+ (loop for c2 across (car grid)
+;                     for x2 from 0
+;                     collect (loop for r2 in grid
+;                                   for y2 from 0
+;                                   when (and (>= y2 y) (> x2 x1))
+;                                   count (treesquarep grid (cons x1 y) (cons x2 y2))))))))))
+
+(defun find-trees (grid)
+  "Return a list of coordinates of all trees in the grid"
+  (loop for r in grid
         for y from 0
-        collect (apply #'+ (loop for c1 across (car grid)
-              for x1 from 0
-              collect (apply #'+ (loop for c2 across (car grid)
-                    for x2 from 0
-                    collect (loop for r2 in grid
-                                  for y2 from 0
-                                  when (and (>= y2 y) (> x2 x1))
-                                  count (treesquarep grid (cons x1 y) (cons x2 y2))))))))))
+        append (loop for c across r
+                     for x from 0
+                     when (eql c #\#)
+                     collect (cons x y))))
+
+(defun contains-square-for-tree (treelist top-left top-right)
+  "Check if the treelist contains the square defined by the top-left and top-right corners"
+  (multiple-value-bind (bottom-left bottom-right)
+      (calc-coords top-left top-right)
+    (and (member bottom-left treelist :test #'equal)
+         (member bottom-right treelist :test #'equal))))
+
+(defun contains-coords (treelist bottom-left bottom-right)
+  "Check if the treelist contains the given coordinates"
+  (and (member bottom-left treelist :test #'equal)
+       (member bottom-right treelist :test #'equal)))
+
+(defun count-squares-for-tree (treelist top-left)
+  "Find the coordinates of all the squares"
+  (if (null treelist)
+      0
+      (loop for top-right in treelist
+            count (contains-square-for-tree treelist top-left top-right))))
+
+(defun count-rotated-squares-in-list (treelist)
+  (if (null treelist)
+      0
+      (+ (count-squares-for-tree (cdr treelist) (car treelist))
+         (count-rotated-squares-in-list (cdr treelist)))))
+
+(defun count-rotated-squares (grid)
+  "Find all squares in the grid"
+  (let ((treelist (find-trees grid)))
+    (count-rotated-squares-in-list treelist)))
 
 (defun part1 (input)
   (declare (ignore input))
@@ -228,6 +267,8 @@
 (get-cell *sample-1* '(1 . 0)) ; => "."
 (get-cell *sample-1* '(0 . 1)) ; => "."
 (get-cell *sample-1* '(4 . 4)) ; => "#"
+
+(count-squares-for-tree (find-trees *sample-1*) '(0 . 0))
 
 (map-trees *sample-1* '(0 . 0) '(4 . 0)) ; => ("#" "." "." "#")
 
@@ -260,3 +301,9 @@
 
 (count-rotated-squares (read-file "03"))
 
+(count-if-not #'null (find-squares (find-trees *sample-12*)))
+
+(find-trees *sample-1*)
+(calc-coords '(2 . 0) '(0 . 2))
+(count-squares-for-tree (find-trees *sample-12*) '(2 . 0))
+(count-rotated-squares *sample-1*)
