@@ -301,8 +301,6 @@
 
 (count-rotated-squares (read-file "03"))
 
-(count-if-not #'null (find-squares (find-trees *sample-12*)))
-
 (find-trees *sample-1*)
 (calc-coords '(2 . 0) '(0 . 2))
 (count-squares-for-tree (find-trees *sample-12*) '(2 . 0))
