@@ -65,9 +65,9 @@
 (make-agree-once '(nil nil nil nil nil) *sample-3*)
 (make-agree-once '(#\o nil nil #\v nil) (nthcdr 5 *sample-3*))
 (make-agree '(nil nil nil nil nil) *sample-3*)
-(part1 *sample-4*)
-(part1 *sample-5*)
-(part1 *sample-6*)
+(part1 (list *sample-4*))
+(part1 (list *sample-5*))
+(part1 (list *sample-6*))
 
 (part1 (list *sample-1* *sample-2* *sample-3* *sample-4* *sample-5* *sample-6*)) ; => 16
 
